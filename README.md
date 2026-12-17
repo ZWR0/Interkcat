@@ -2,9 +2,9 @@
 
 Interkcat predicts enzyme turnover number (*k*<sub>cat</sub>) from an amino acid sequence and a substrate SMILES string. Separate models predict the Michaelis constant (*K*<sub>m</sub>) and catalytic efficiency (*k*<sub>cat</sub>/*K*<sub>m</sub>). The model combines ESM-2 sequence representations with a graph attention network for the substrate through bidirectional cross-attention.
 
-[Model weights and evaluation data](https://huggingface.co/zwr0/Interkcat) · [Model definition](Codes/model.py) · [Figure sources](#paper-figures) · [Supplementary analyses](Supplementary/)
+[Model weights and evaluation data](https://huggingface.co/zwr0/Interkcat) · [Model definition](Codes/model.py) · [Figure sources](#paper-figures) · [Structure files](#structure-files-and-molecular-views) · [Supplementary analyses](Supplementary/)
 
-![Interkcat architecture, kinetic predictions and attention analyses](Figures/Figure1/Figure1.png)
+![Interkcat architecture, kinetic predictions and attention analyses](Figure/Figure1/Figure1.png)
 
 ## Models and datasets
 
@@ -30,7 +30,7 @@ conda activate interkcat_env
 jupyter lab
 ```
 
-Open each notebook with its own directory as the working directory. The main figures can be viewed directly below. The plotting notebooks use the supplied tables, attention arrays and structural renders. Model evaluation and training require additional downloads.
+The [figure table](#paper-figures) links to the finished images and their sources. Run plotting notebooks from their own directories. For Figures 5 and 7, adjust the [local paths](#structure-files-and-molecular-views) before running the notebooks. Model evaluation and training require additional downloads.
 
 - **Model weights.** Follow the [model card](https://huggingface.co/zwr0/Interkcat) for loading a checkpoint. For the single-run KCAT analyses, place the [seed 1234 weights](https://huggingface.co/zwr0/Interkcat/resolve/4e351d4337fbf974b39915cd4edfa00441b65f96/KCAT/interkcat_both_lr0.0001_bs128_md256_seed1234/best_interkcat_model.pth) at `checkpoints/KCAT/best_interkcat_model.pth`. This was the highest test R² among the five KCAT runs. Running `Codes/model.py` by itself only checks the model interface with an untrained prediction head.
 - **Protein encoder.** The model uses [ESM-2 150M](https://huggingface.co/facebook/esm2_t30_150M_UR50D). The training scripts can also use a local copy prepared with the [download notebook](Codes/ESM-2-model_download.ipynb).
@@ -41,21 +41,31 @@ Open each notebook with its own directory as the working directory. The main fig
 
 | Figure | Contents | Source | Key inputs |
 | --- | --- | --- | --- |
-| [1](Figures/Figure1/Figure1.png) | Framework overview | [Notebook](Figures/Figure1/Figure1.ipynb) | [Benchmarks](Data/benchmarks/), [structure views](Figures/Figure5/renders/) and [case data](Figures/Figure7/sources/Figure7_Source_data.xlsx) |
-| [2](Figures/Figure2/Figure2.png) | Model architecture | [Editable slides](Figures/Figure2/Figure2.pptx) | [Model definition](Codes/model.py) |
-| [3](Figures/Figure3/Figure3.png) | Kinetic datasets and benchmarks | [Notebook](Figures/Figure3/Figure3.ipynb) | [Kinetics](Data/kinetics/) and [benchmark table](Data/benchmarks/GotEnzymes2_Interkcat_model_performance.csv) |
-| [4](Figures/Figure4/Figure4.png) | Turnover predictions and similarity | [Notebook](Figures/Figure4/Figure4.ipynb) | [Predictions](Figures/Figure4/EITLEM_KCAT_predictions.csv) and [similarities](Figures/Figure4/Test_similarity.csv) |
-| [5](Figures/Figure5/Figure5.png) | Attention and experimental structures | [Notebook](Figures/Figure5/codes/Figure5.ipynb) | [Attention arrays](Figures/Figure5/M2P_Attention/), [PDB files](Figures/Figure5/pdb/) and [renders](Figures/Figure5/renders/) |
-| [6](Figures/Figure6/Figure6.png) | Wild-type and variant groups | [Notebook](Figures/Figure6/Figure6.ipynb) | [Variant records](Data/mutations/Mutant-info.csv) |
-| [7](Figures/Figure7/Figure7.png) | Structural assessment of ITS regions | [Notebook](Figures/Figure7/codes/Figure7.ipynb) | [Source workbook](Figures/Figure7/sources/Figure7_Source_data.xlsx) and [renders](Figures/Figure7/renders/) |
+| [1](Figure/Figure1/Figure1.png) | Framework overview | [Notebook](Figure/Figure1/Figure1.ipynb) | [Input tables and images](Figure/Figure1/) |
+| [2](Figure/Figure2/Figure2.png) | Model architecture | [Editable slides](Figure/Figure2/Figure2.pptx) | [Model definition](Codes/model.py) |
+| [3](Figure/Figure3/Figure3.png) | Kinetic datasets and benchmarks | [Notebook](Figure/Figure3/Figure3.ipynb) | [Kinetics and benchmarks](Figure/Figure3/) |
+| [4](Figure/Figure4/Figure4.png) | Turnover predictions and similarity | [Notebook](Figure/Figure4/Figure4.ipynb) | [Predictions](Figure/Figure4/EITLEM_KCAT_predictions.csv) and [similarities](Figure/Figure4/Test_similarity.csv) |
+| [5](Figure/Figure5/Fig5.png) | Attention and experimental structures | [Notebook](Figure/Figure5/codes/Figure5.ipynb) | [Attention arrays](Figure/Figure5/M2P_Attention/), [PDB files](Figure/Figure5/pdb/) and [renders](Figure/Figure5/renders/) |
+| [6](Figure/Figure6/Figure6.png) | Wild-type and variant groups | [Notebook](Figure/Figure6/Figure6.ipynb) | [Kinetics](Figure/Figure6/EITLEM_KCAT.csv) and [variant records](Figure/Figure6/Mutant-info.csv) |
+| [7](Figure/Figure7/Figure7.png) | Structural assessment of ITS regions | [Notebook](Figure/Figure7/codes/Figure7.ipynb) | [Source workbook](Figure/Figure7/sources/Figure7_Source_data.xlsx), [mmCIF files](Figure/Figure7/sources/), [PDB files](Figure/Figure7/pdb/) and [renders](Figure/Figure7/renders/) |
 
-Figure 4 describes one KCAT test split. The five-run summary appears in Figure 3. For Figure 5, the supplied renders and projected coordinates support figure assembly without rerendering. Figure 7 uses saved views by default. The optional rendering code requires PyMOL.
+Figure 4 describes one KCAT test split. The five-run summary appears in Figure 3.
+
+### Structure files and molecular views
+
+**Figure 5.** The [PDB directory](Figure/Figure5/pdb/) contains 1PR0, 1UWY and 4AJ3, plus the [1PR0 dimer](Figure/Figure5/pdb/1PR0_dimer.pdb) used for the PyMOL view. The [analysis code](Figure/Figure5/codes/figure5.py) uses the three original PDB files and the [attention arrays](Figure/Figure5/M2P_Attention/) to compare attention scores with ligand distances.
+
+**Figure 7.** The `Cases` sheet in the [source workbook](Figure/Figure7/sources/Figure7_Source_data.xlsx) maps 20 cases (A1–A10 and L1–L10) to 10 experimental structures and 3 AlphaFold models (`AF_*`). Each structure has a [PDB file](Figure/Figure7/pdb/) for visualization and a matching [mmCIF file](Figure/Figure7/sources/) for the [ITS analysis](Figure/Figure7/codes/ITS_Analysis.ipynb). The [sources directory](Figure/Figure7/sources/) also contains the mutation tables and UniProt and AlphaFold JSON records.
+
+**Using saved views.** Both figures include global and close-up images with projected coordinates in `renders/projections.json`. In each plotting notebook, replace the original server path for `work_dir` with `Path.cwd().parent` when running from the figure's `codes/` directory. For [Figure 7](Figure/Figure7/codes/Figure7.ipynb), read the workbook from `work_dir / "sources" / "Figure7_Source_data.xlsx"`. To use the saved images without PyMOL, keep `RENDER = work_dir / "renders"` and skip both the `_pymol_views` import and the `render_views(...)` call.
+
+**Regenerating views with PyMOL.** For Figure 5, set `here = Path(__file__).resolve().parent.parent` in the [renderer](Figure/Figure5/codes/Figure5_render_views.py) so it finds [views.json](Figure/Figure5/views.json). Update the `load` paths in the [PyMOL scripts](Figure/Figure5/pml/) to `pdb/<filename>.pdb`, keeping the original filenames. For Figure 7, the [rendering helper](Figure/Figure7/codes/_pymol_views.py) reads both coordinate formats. To inspect one case interactively, run its [PyMOL script](Figure/Figure7/pymol/) with `Figure/Figure7/` as the working directory.
 
 ## Supplementary material
 
 - [Kinetic prediction plots](Supplementary/kinetics/)
 - [Attention and entropy analyses](Supplementary/attention/)
-- [Structural validation and individual case profiles](Supplementary/structural_validation/) and [analysis notebooks](Figures/Figure7/codes/)
+- [Structural validation and individual case profiles](Supplementary/structural_validation/) and [analysis notebooks](Figure/Figure7/codes/)
 - [Exploratory statistical comparisons](Supplementary/statistics/)
 - [Virtual engineering analysis](Supplementary/virtual_engineering/)
 
