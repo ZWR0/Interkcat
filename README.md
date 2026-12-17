@@ -49,7 +49,7 @@ Open each notebook with its own directory as the working directory. The main fig
 | [6](Figures/Figure6/Figure6.png) | Wild-type and variant groups | [Notebook](Figures/Figure6/Figure6.ipynb) | [Variant records](Data/mutations/Mutant-info.csv) |
 | [7](Figures/Figure7/Figure7.png) | Structural assessment of ITS regions | [Notebook](Figures/Figure7/codes/Figure7.ipynb) | [Source workbook](Figures/Figure7/sources/Figure7_Source_data.xlsx) and [renders](Figures/Figure7/renders/) |
 
-Figure 4 describes one KCAT test split. The five-run summary appears in Figure 3. For Figure 5, the original camera settings file (`views.json`) is unavailable. The supplied renders and projected coordinates support figure assembly without rerendering. Figure 7 uses saved views by default. The optional rendering code requires PyMOL.
+Figure 4 describes one KCAT test split. The five-run summary appears in Figure 3. For Figure 5, the supplied renders and projected coordinates support figure assembly without rerendering. Figure 7 uses saved views by default. The optional rendering code requires PyMOL.
 
 ## Supplementary material
 
