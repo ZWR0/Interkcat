@@ -1,0 +1,18 @@
+﻿parameter,order_within_group,model,study,n_runs,r2_mean,r2_sd_ddof0
+kcat,1,DLKcat,GotEnzymes2,5,0.5477,0.022109907
+kcat,2,TurNuP,GotEnzymes2,5,0.608806147,0.005967626
+kcat,3,DLTKcat,GotEnzymes2,5,0.4979554,0.022129613
+kcat,4,UniKP,GotEnzymes2,5,0.673675773,0.003904122
+kcat,5,DeepEnzyme,GotEnzymes2,5,0.51556,0.012357767
+kcat,6,EITLEM-Kinetics,GotEnzymes2,5,0.6282,0.005268776
+kcat,7,CataPro,GotEnzymes2,5,0.53498,0.086907799
+kcat,8,Interkcat,Interkcat evaluation,5,0.677390561,0.012250212
+Km,1,Boost-KM,GotEnzymes2,5,0.606687817,0.015639514
+Km,2,UniKP,GotEnzymes2,5,0.662298386,0.006146478
+Km,3,EITLEM-Kinetics,GotEnzymes2,5,0.5788,0.003969887
+Km,4,CataPro,GotEnzymes2,5,0.59786,0.010115849
+Km,5,Interkcat,Interkcat evaluation,5,0.634024195,0.007493123
+kcat/Km,1,UniKP,GotEnzymes2,5,0.588732264,0.01505132
+kcat/Km,2,EITLEM-Kinetics,GotEnzymes2,5,0.556,0.004774935
+kcat/Km,3,CataPro,GotEnzymes2,5,0.50186,0.031907466
+kcat/Km,4,Interkcat,Interkcat evaluation,5,0.570451959,0.009502817
