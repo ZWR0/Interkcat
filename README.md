@@ -45,7 +45,7 @@ The [figure table](#paper-figures) links to the finished images and their source
 | [2](Figure/Figure2/Figure2.png) | Model architecture | [Editable slides](Figure/Figure2/Figure2.pptx) | [Model definition](Codes/model.py) |
 | [3](Figure/Figure3/Figure3.png) | Kinetic datasets and benchmarks | [Notebook](Figure/Figure3/Figure3.ipynb) | [Kinetics and benchmarks](Figure/Figure3/) |
 | [4](Figure/Figure4/Figure4.png) | Turnover predictions and similarity | [Notebook](Figure/Figure4/Figure4.ipynb) | [Predictions](Figure/Figure4/EITLEM_KCAT_predictions.csv) and [similarities](Figure/Figure4/Test_similarity.csv) |
-| [5](Figure/Figure5/Fig5.png) | Attention and experimental structures | [Notebook](Figure/Figure5/codes/Figure5.ipynb) | [Attention arrays](Figure/Figure5/M2P_Attention/), [PDB files](Figure/Figure5/pdb/) and [renders](Figure/Figure5/renders/) |
+| [5](Figure/Figure5/Figure5.png) | Attention and experimental structures | [Notebook](Figure/Figure5/codes/Figure5.ipynb) | [Attention arrays](Figure/Figure5/M2P_Attention/), [PDB files](Figure/Figure5/pdb/) and [renders](Figure/Figure5/renders/) |
 | [6](Figure/Figure6/Figure6.png) | Wild-type and variant groups | [Notebook](Figure/Figure6/Figure6.ipynb) | [Kinetics](Figure/Figure6/EITLEM_KCAT.csv) and [variant records](Figure/Figure6/Mutant-info.csv) |
 | [7](Figure/Figure7/Figure7.png) | Structural assessment of ITS regions | [Notebook](Figure/Figure7/codes/Figure7.ipynb) | [Source workbook](Figure/Figure7/sources/Figure7_Source_data.xlsx), [mmCIF files](Figure/Figure7/sources/), [PDB files](Figure/Figure7/pdb/) and [renders](Figure/Figure7/renders/) |
 
@@ -53,15 +53,26 @@ Figure 4 describes one KCAT test split. The five-run summary appears in Figure 3
 
 ### Structure files and molecular views
 
-**Figure 5.** The [PDB directory](Figure/Figure5/pdb/) contains 1PR0, 1UWY and 4AJ3, plus the [1PR0 dimer](Figure/Figure5/pdb/1PR0_dimer.pdb) used for the PyMOL view. The [analysis code](Figure/Figure5/codes/figure5.py) uses the three original PDB files and the [attention arrays](Figure/Figure5/M2P_Attention/) to compare attention scores with ligand distances.
+**Figure 5.** The [analysis code](Figure/Figure5/codes/figure5.py) compares residue attention scores with distances to the reference molecule or ion in each structure. Panel a uses [1PR0](Figure/Figure5/pdb/1PR0.pdb) for distance calculations and the [1PR0 dimer](Figure/Figure5/pdb/1PR0_dimer.pdb) for visualization.
+
+| Panel | Structure | Distance reference | Attention array | PyMOL script | Saved views |
+| --- | --- | --- | --- | --- | --- |
+| 5a | [1PR0](Figure/Figure5/pdb/1PR0.pdb) | Inosine | [Entry 18566](Figure/Figure5/M2P_Attention/entry_18566_attention.npz) | [PNP](Figure/Figure5/pml/Q12_1PR0_PNP.pml) | [Global](Figure/Figure5/renders/1PR0_global.png) · [Close-up](Figure/Figure5/renders/1PR0_closeup.png) |
+| 5b | [4AJ3](Figure/Figure5/pdb/4AJ3.pdb) | NADP⁺ | [Entry 24411](Figure/Figure5/M2P_Attention/entry_24411_attention.npz) | [IDH](Figure/Figure5/pml/Q12_4AJ3_IDH.pml) | [Global](Figure/Figure5/renders/4AJ3_global.png) · [Close-up](Figure/Figure5/renders/4AJ3_closeup.png) |
+| 5c | [1UWY](Figure/Figure5/pdb/1UWY.pdb) | Zn²⁺ | [Entry 0](Figure/Figure5/M2P_Attention/entry_0_attention.npz) | [CPM](Figure/Figure5/pml/Q12_1UWY_CPM.pml) | [Global](Figure/Figure5/renders/1UWY_global.png) · [Close-up](Figure/Figure5/renders/1UWY_closeup.png) |
 
 **Figure 7.** The `Cases` sheet in the [source workbook](Figure/Figure7/sources/Figure7_Source_data.xlsx) maps 20 cases (A1–A10 and L1–L10) to 10 experimental structures and 3 AlphaFold models (`AF_*`). Each structure has a [PDB file](Figure/Figure7/pdb/) for visualization and a matching [mmCIF file](Figure/Figure7/sources/) for the [ITS analysis](Figure/Figure7/codes/ITS_Analysis.ipynb). The [sources directory](Figure/Figure7/sources/) also contains the mutation tables and UniProt and AlphaFold JSON records.
 
-**Using saved views.** Both figures include global and close-up images with projected coordinates in `renders/projections.json`. In each plotting notebook, replace the original server path for `work_dir` with `Path.cwd().parent` when running from the figure's `codes/` directory. For [Figure 7](Figure/Figure7/codes/Figure7.ipynb), read the workbook from `work_dir / "sources" / "Figure7_Source_data.xlsx"`. To use the saved images without PyMOL, keep `RENDER = work_dir / "renders"` and skip both the `_pymol_views` import and the `render_views(...)` call.
+**Using saved views.** The repository includes the rendered images and projected coordinates for [Figure 5](Figure/Figure5/renders/) and [Figure 7](Figure/Figure7/renders/). To assemble either figure without PyMOL, run the plotting notebook from its `codes/` directory and set `work_dir = Path.cwd().parent`.
+
+- [Figure 5](Figure/Figure5/codes/Figure5.ipynb) reads the saved views directly. The final cell writes `Fig4.png` by default. Change the output name to `Figure5.png` to match the [published image](Figure/Figure5/Figure5.png).
+- [Figure 7](Figure/Figure7/codes/Figure7.ipynb) reads the workbook from `work_dir` by default. Set the input path to `work_dir / "sources" / "Figure7_Source_data.xlsx"`. Keep `RENDER = work_dir / "renders"` and skip both the `_pymol_views` import and the `render_views(...)` call.
 
 **Regenerating views with PyMOL.** For Figure 5, set `here = Path(__file__).resolve().parent.parent` in the [renderer](Figure/Figure5/codes/Figure5_render_views.py) so it finds [views.json](Figure/Figure5/views.json). Update the `load` paths in the [PyMOL scripts](Figure/Figure5/pml/) to `pdb/<filename>.pdb`, keeping the original filenames. For Figure 7, the [rendering helper](Figure/Figure7/codes/_pymol_views.py) reads both coordinate formats. To inspect one case interactively, run its [PyMOL script](Figure/Figure7/pymol/) with `Figure/Figure7/` as the working directory.
 
 ## Supplementary material
+
+[Figure_SI](Figure/Figure_SI/) collects supplementary notebooks, input tables and plots. Browse the results by topic below.
 
 - [Kinetic prediction plots](Supplementary/kinetics/)
 - [Attention and entropy analyses](Supplementary/attention/)
