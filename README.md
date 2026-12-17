@@ -1,72 +1,66 @@
-# Decoding enzyme–substrate interaction topology reveals principles underlying catalytic efficiency and mutational outcomes
+# Interkcat
 
-![Overview of the Interkcat framework](Figure.png)
+Interkcat predicts enzyme turnover number (*k*<sub>cat</sub>) from an amino acid sequence and a substrate SMILES string. Separate models predict the Michaelis constant (*K*<sub>m</sub>) and catalytic efficiency (*k*<sub>cat</sub>/*K*<sub>m</sub>). The model combines ESM-2 sequence representations with a graph attention network for the substrate through bidirectional cross-attention.
 
-*Overview of the Interkcat framework for enzyme kinetics prediction, mechanistic statistical analysis, and virtual engineering.* The Interkcat model leverages the unified EITLEM-Kinetics benchmark dataset to decode enzyme-substrate interactions, establishing an end-to-end pipeline for rational virtual enzyme design.
+[Model weights and evaluation data](https://huggingface.co/zwr0/Interkcat) · [Model definition](Codes/model.py) · [Figure sources](#paper-figures) · [Supplementary analyses](Supplementary/)
 
-## Table of Contents
+![Interkcat architecture, kinetic predictions and attention analyses](Figures/Figure1/Figure1.png)
 
-- [Directory Structure and File Descriptions](#directory-structure)
-- [Reproducibility](#reproducibility)
-- [Acknowledgements](#acknowledgements)
-- [License](#license)
+## Models and datasets
 
-## Directory Structure and File Descriptions <a name="directory-structure"></a>
+Each task has five runs with its own random splits of EITLEM-Kinetics records. The table reports test R² as mean ± standard deviation across the five runs (`ddof=0`). Predictions are on a log₁₀ scale.
 
-This repository is organized into two main directories: `Codes` and `Data`. Below is a detailed description of the role of each file and folder to help you navigate the repository and reproduce our study.
+| Task | Training data | Test R² | Training code | Weights and logs | Metrics |
+| --- | --- | --- | --- | --- | --- |
+| Turnover number | [34,140 records](Data/kinetics/EITLEM_KCAT.csv) | 0.677 ± 0.012 | [KCAT](Codes/training/Kcat_train.py) | [KCAT runs](https://huggingface.co/zwr0/Interkcat/tree/main/KCAT) | [CSV](Data/benchmarks/Interkcat_KCAT_metrics.csv) |
+| Michaelis constant | [28,294 records](Data/kinetics/EITLEM_KM.csv) | 0.634 ± 0.007 | [KM](Codes/training/KM_train.py) | [KM runs](https://huggingface.co/zwr0/Interkcat/tree/main/KM) | [CSV](Data/benchmarks/Interkcat_KM_metrics.csv) |
+| Catalytic efficiency | [13,262 records](Data/kinetics/EITLEM_KKM.csv) | 0.570 ± 0.010 | [KKM](Codes/training/KKM_train.py) | [KKM runs](https://huggingface.co/zwr0/Interkcat/tree/main/KKM) | [CSV](Data/benchmarks/Interkcat_KKM_metrics.csv) |
 
-### `/Codes`
-This directory contains all the Jupyter Notebooks and Python scripts required to implement the Interkcat framework, from model training to results visualization.
-- **`InterKcat Model.ipynb`**: Contains the core pipeline for training the Interkcat model, including data preprocessing, deep learning architecture instantiation, and performance evaluation.
-- **`Model Explaination.ipynb`**: Implements the interpretability modules, detailing the bidirectional cross-attention mechanisms between protein and molecular embeddings.
-- **`Model Application.ipynb`**: Demonstrates the practical utility of the framework for virtual enzyme engineering and sequence screening.
-- **`Figure.ipynb`**: Generates all the high-quality, multi-panel figures used in the manuscript and Supplementary Information, adhering to top-tier journal formatting standards.
-- **`model.py`**: The underlying Python module defining the neural network architectures, graph structures, and attention layers used across the notebooks.
+### Run-level results
 
-### `/Data`
-This directory hosts all the input datasets, generated outputs, evaluation metrics, and configuration files.
-- **`5_Independent_Validations/`**: Houses the specific datasets and splits used for the independent validation phases of the model.
-- **Input Datasets** (`EITLEM_KCAT.csv`, `EITLEM_KCAT_with_mutations.csv`, `Mutant-info.csv`, etc.): Serve as the comprehensive benchmark and training datasets detailing enzyme-substrate interactions and mutant variations.
-- **Output & Analysis** (`model_test_performance.csv`, `Statistical_Analysis.csv`, `single_wt_evaluation_results.csv`, etc.): Store the quantitative results, early stopping logs, and rigorous statistical evaluations produced during model training and testing.
-- **`hyperparameters.xlsx`**: Logs the hyperparameter optimization details utilized during the model tuning process.
+The [validation results](Data/5_Independent_Validations/) include the original metrics and training history for each of the five runs per task. In each [summary table](Data/benchmarks/), the `source_file` column names the matching file in the task folder. For example, [KCAT trial 1](Data/5_Independent_Validations/KCAT/best_checkpoint_metrics1.csv) pairs with [training history 1](Data/5_Independent_Validations/KCAT/training_metrics1.csv). Trial numbers are local to each task.
 
-## Reproducing publication results <a name="reproducibility"></a>
-
-We provide Jupyter Notebooks containing the complete codebase required to reproduce the results presented in our publication. 
-
-### Local Setup Instructions: 
-
-To reproduce our results, please clone this repository to your local machine and ensure you have sufficient GPU resources to complete the full training and evaluation pipeline.
+## Local setup
 
 ```bash
 git clone https://github.com/ZWR0/Interkcat.git
-```
-```bash
-cd Interkact
-```
-
-### Create and activate the conda environment
-```bash
+cd Interkcat
 conda env create -f environment.yaml
-```
-```bash
 conda activate interkcat_env
+jupyter lab
 ```
 
-**Critical Note on Library Versions:** It is absolutely crucial to use the exact library versions specified in environment.yaml. In particular, mismatched versions of the transformers library will lead to architectural inconsistencies and cause errors when loading our pre-trained model weights. Please ensure your environment strictly follows the provided configuration.
+Open each notebook with its own directory as the working directory. The main figures can be viewed directly below. The plotting notebooks use the supplied tables, attention arrays and structural renders. Model evaluation and training require additional downloads.
 
-**Important Note:** To obtain identical results, it is crucial that the library versions (e.g., transformers, torch) exactly match those specified in the environment configurations.
+- **Model weights.** Follow the [model card](https://huggingface.co/zwr0/Interkcat) for loading a checkpoint. For the single-run KCAT analyses, place the [seed 1234 weights](https://huggingface.co/zwr0/Interkcat/resolve/4e351d4337fbf974b39915cd4edfa00441b65f96/KCAT/interkcat_both_lr0.0001_bs128_md256_seed1234/best_interkcat_model.pth) at `checkpoints/KCAT/best_interkcat_model.pth`. This was the highest test R² among the five KCAT runs. Running `Codes/model.py` by itself only checks the model interface with an untrained prediction head.
+- **Protein encoder.** The model uses [ESM-2 150M](https://huggingface.co/facebook/esm2_t30_150M_UR50D). The training scripts can also use a local copy prepared with the [download notebook](Codes/ESM-2-model_download.ipynb).
+- **Training.** Run the desired training script from the repository root, for example `python Codes/training/Kcat_train.py`. Outputs are written under `runs/KCAT`, `runs/KM` or `runs/KKM`. Full training requires substantial compute.
+- **Environment.** The environment file lists shared dependencies. Choose a PyTorch build compatible with your hardware. PyMOL is optional for regenerating molecular views. Some plots use Arial.
 
-## Acknowledgements <a name="acknowledgements"></a>
+## Paper figures
 
-We would like to thank the developers and authors of the following open-source repositories and tools that made this work possible:
+| Figure | Contents | Source | Key inputs |
+| --- | --- | --- | --- |
+| [1](Figures/Figure1/Figure1.png) | Framework overview | [Notebook](Figures/Figure1/Figure1.ipynb) | [Benchmarks](Data/benchmarks/), [structure views](Figures/Figure5/renders/) and [case data](Figures/Figure7/sources/Figure7_Source_data.xlsx) |
+| [2](Figures/Figure2/Figure2.png) | Model architecture | [Editable slides](Figures/Figure2/Figure2.pptx) | [Model definition](Codes/model.py) |
+| [3](Figures/Figure3/Figure3.png) | Kinetic datasets and benchmarks | [Notebook](Figures/Figure3/Figure3.ipynb) | [Kinetics](Data/kinetics/) and [benchmark table](Data/benchmarks/GotEnzymes2_Interkcat_model_performance.csv) |
+| [4](Figures/Figure4/Figure4.png) | Turnover predictions and similarity | [Notebook](Figures/Figure4/Figure4.ipynb) | [Predictions](Figures/Figure4/EITLEM_KCAT_predictions.csv) and [similarities](Figures/Figure4/Test_similarity.csv) |
+| [5](Figures/Figure5/Figure5.png) | Attention and experimental structures | [Notebook](Figures/Figure5/codes/Figure5.ipynb) | [Attention arrays](Figures/Figure5/M2P_Attention/), [PDB files](Figures/Figure5/pdb/) and [renders](Figures/Figure5/renders/) |
+| [6](Figures/Figure6/Figure6.png) | Wild-type and variant groups | [Notebook](Figures/Figure6/Figure6.ipynb) | [Variant records](Data/mutations/Mutant-info.csv) |
+| [7](Figures/Figure7/Figure7.png) | Structural assessment of ITS regions | [Notebook](Figures/Figure7/codes/Figure7.ipynb) | [Source workbook](Figures/Figure7/sources/Figure7_Source_data.xlsx) and [renders](Figures/Figure7/renders/) |
 
-- **Progres** - Protein Graph Embedding Search using pre-trained EGNN models
-  [Progres](https://github.com/greener-group/progres.git)
-- **ESM-2** - Evolutionary Scale Modeling for protein sequence representation
-- **PyG (PyTorch Geometric)** & **RDKit** - For molecular graph representation and cheminformatics
-- **Biopython** - For sequence alignment and parsing
+Figure 4 describes one KCAT test split. The five-run summary appears in Figure 3. For Figure 5, the original camera settings file (`views.json`) is unavailable. The supplied renders and projected coordinates support figure assembly without rerendering. Figure 7 uses saved views by default. The optional rendering code requires PyMOL.
 
-## License <a name="license"></a>
+## Supplementary material
 
-This source code is licensed under the [MIT License](LICENSE).
+- [Kinetic prediction plots](Supplementary/kinetics/)
+- [Attention and entropy analyses](Supplementary/attention/)
+- [Structural validation and individual case profiles](Supplementary/structural_validation/) and [analysis notebooks](Figures/Figure7/codes/)
+- [Exploratory statistical comparisons](Supplementary/statistics/)
+- [Virtual engineering analysis](Supplementary/virtual_engineering/)
+
+## Data and credits
+
+Kinetic records derive from EITLEM-Kinetics (Shen et al., *Chem Catalysis* **4**, 101064, 2024). The [comparison table](Data/benchmarks/GotEnzymes2_Interkcat_model_performance.csv) identifies the GotEnzymes2 benchmark results and Interkcat evaluations separately. Structural analyses draw on PDB, UniProt and AlphaFold DB records. We acknowledge ESM-2, PyTorch Geometric, RDKit, Biopython and [Progres](https://github.com/greener-group/progres).
+
+The source code is released under the [MIT License](LICENSE). Refer to the original providers for the terms governing third-party data and models.

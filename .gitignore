@@ -1,0 +1,20 @@
+# Downloaded models and training artifacts
+/checkpoints/
+/models/
+/runs/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+**/.cache/
+**/.ipynb_checkpoints/
+**/__pycache__/
+*.py[cod]
+.env
+*.env
+.venv/
+~$*
+.DS_Store
+Thumbs.db
+/Supplementary/attention/Figure/
