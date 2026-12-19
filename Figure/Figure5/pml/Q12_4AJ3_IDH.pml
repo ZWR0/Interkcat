@@ -1,6 +1,6 @@
 # PyMOL script for Case b: E. coli IDH + NADP+ (PDB 4AJ3)
 reinitialize
-load ../../01_数据/01_原始数据/pdb/4AJ3.pdb, idh
+load pdb/4AJ3.pdb, idh
 bg_color white
 set ray_opaque_background, 1
 set orthoscopic, 1

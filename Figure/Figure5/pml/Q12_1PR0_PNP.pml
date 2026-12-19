@@ -1,7 +1,6 @@
 # PyMOL script for Case a: E. coli PNP + Inosine (PDB 1PR0, biological assembly dimer)
-# Requires ../../01_数据/01_原始数据/pdb/1PR0_dimer.pdb (Chain A = Model 1 Chain A; Chain B = adjacent Model 2 Chain A)
 reinitialize
-load ../../01_数据/01_原始数据/pdb/1PR0_dimer.pdb, pnp
+load pdb/1PR0_dimer.pdb, pnp
 bg_color white
 set ray_opaque_background, 1
 set orthoscopic, 1

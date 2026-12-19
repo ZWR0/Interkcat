@@ -1,6 +1,6 @@
 # PyMOL script for Case c: Human CPM + Catalytic Zn2+ (PDB 1UWY; peptide substrate unresolved)
 reinitialize
-load ../../01_数据/01_原始数据/pdb/1UWY.pdb, cpm
+load pdb/1UWY.pdb, cpm
 bg_color white
 set ray_opaque_background, 1
 set orthoscopic, 1
