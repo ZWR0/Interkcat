@@ -82,6 +82,6 @@ Figure 4 describes one KCAT test split. The five-run summary appears in Figure 3
 
 ## Data and credits
 
-Kinetic records derive from EITLEM-Kinetics (Shen et al., *Chem Catalysis* **4**, 101064, 2024). The [comparison table](Data/benchmarks/GotEnzymes2_Interkcat_model_performance.csv) identifies the GotEnzymes2 benchmark results and Interkcat evaluations separately. Structural analyses draw on PDB, UniProt and AlphaFold DB records. We acknowledge ESM-2, PyTorch Geometric, RDKit, Biopython and [Progres](https://github.com/greener-group/progres).
+Kinetic records derive from EITLEM-Kinetics (Shen et al., *Chem Catalysis* **4**, 101094, 2024). The [comparison table](Data/benchmarks/GotEnzymes2_Interkcat_model_performance.csv) identifies the GotEnzymes2 benchmark results and Interkcat evaluations separately. Structural analyses draw on PDB, UniProt and AlphaFold DB records. We acknowledge ESM-2, PyTorch Geometric, RDKit, Biopython and [Progres](https://github.com/greener-group/progres).
 
 The source code is released under the [MIT License](LICENSE). Refer to the original providers for the terms governing third-party data and models.
