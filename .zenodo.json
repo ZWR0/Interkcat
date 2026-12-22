@@ -1,0 +1,28 @@
+{
+    "title": "Bidirectional cross-attention maps enzyme–substrate interaction patterns for kinetic parameter prediction and mutation analysis",
+    "upload_type": "software",
+    "description": "Interkcat is a deep learning framework for predicting enzyme kinetic parameters and analysing mutational effects. It integrates a partially fine-tuned ESM-2 protein language model and a graph attention network through bidirectional cross-attention. The repository includes model implementations, training scripts, kinetic datasets, benchmark results, attention analyses, structural mapping procedures and figure-generation notebooks. Trained model checkpoints are publicly available at https://huggingface.co/zwr0/Interkcat.",
+    "creators": [
+        {
+            "name": "Zhao, Weiren",
+            "affiliation": "Kyoto University, Japan"
+        },
+        {
+            "name": "Tamura, Takeyuki",
+            "affiliation": "Kyoto University, Japan",
+            "orcid": "0000-0003-1596-901X"
+        }
+    ],
+    "keywords": [
+        "Interkcat",
+        "Enzyme kinetics",
+        "Deep learning",
+        "Bidirectional cross-attention",
+        "Protein language models",
+        "Graph attention networks",
+        "Mutation analysis",
+        "Enzyme engineering"
+    ],
+    "license": "mit",
+    "access_right": "open"
+}
